@@ -2,6 +2,8 @@
 
 `AirportQCA.kext` brings native Wi-Fi to the Qualcomm Atheros QCA9377 PCIe adapter (`168c:0042`). On the tested OpenCore system, macOS displayed networks on both bands, connected to a WPA2-Personal network on 5 GHz, and restored scanning and connectivity after system sleep.
 
+This is a fork of a fork to add Killer 1435 Support on my XPS 9380.
+
 This Wi-Fi-only project is a fork of [Xtuber14/AirportQCA](https://github.com/Xtuber14/AirportQCA).
 
 > [!NOTE]
