@@ -48,7 +48,7 @@
 			<key>IOProviderClass</key>
 			<string>IOPCIDevice</string>
 			<key>IOPCIMatch</key>
-			<string>0x0042168c</string>
+			<string>0x0042168c 0x003e168c</string>
 			<key>IOPCITunnelCompatible</key>
 			<true/>
 		</dict>

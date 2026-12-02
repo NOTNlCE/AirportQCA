@@ -90,6 +90,9 @@ AIRPORT_FW_DIR := ../firmware/ath10k/QCA9377/hw1.0
 AIRPORT_FW_IMAGE := $(AIRPORT_FW_DIR)/firmware-6.bin
 AIRPORT_BOARD_DATA := $(AIRPORT_FW_DIR)/board.bin
 AIRPORT_LENOVO_BOARD_DATA := $(AIRPORT_FW_DIR)/board-17aa-0901.bin
+AIRPORT_QCA6174_DIR := ../firmware/ath10k/QCA6174/hw3.0
+AIRPORT_QCA6174_FW_IMAGE := $(AIRPORT_QCA6174_DIR)/firmware-6.bin
+AIRPORT_QCA6174_BOARD2 := $(AIRPORT_QCA6174_DIR)/board-2.bin
 
 AIRPORT_KEXT := $(BUILD_DIR)/AirportQCA.kext
 AIRPORT_EXEC := $(AIRPORT_KEXT)/Contents/MacOS/AirportQCA
@@ -138,11 +141,13 @@ $(BUILD_DIR)/$(AIRPORT_DIR)/%.o: $(AIRPORT_DIR)/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(KERNEL_CFLAGS) -I$(AIRPORT_DIR) -I$(AIRPORT_DIR)/include -c $< -o $@
 
-$(AIRPORT_FIRMWARE_C): $(AIRPORT_FW_IMAGE) $(AIRPORT_BOARD_DATA) $(AIRPORT_LENOVO_BOARD_DATA) Makefile
+$(AIRPORT_FIRMWARE_C): $(AIRPORT_FW_IMAGE) $(AIRPORT_BOARD_DATA) $(AIRPORT_LENOVO_BOARD_DATA) $(AIRPORT_QCA6174_FW_IMAGE) $(AIRPORT_QCA6174_BOARD2) Makefile
 	@mkdir -p $(dir $@)
 	xxd -i -n qca9377_firmware_6_bin $(AIRPORT_FW_IMAGE) > $@.tmp
 	xxd -i -n qca9377_board_bin $(AIRPORT_BOARD_DATA) >> $@.tmp
 	xxd -i -n qca9377_board_17aa_0901_bin $(AIRPORT_LENOVO_BOARD_DATA) >> $@.tmp
+	xxd -i -n qca6174_firmware_6_bin $(AIRPORT_QCA6174_FW_IMAGE) >> $@.tmp
+	xxd -i -n qca6174_board2_bin $(AIRPORT_QCA6174_BOARD2) >> $@.tmp
 	mv $@.tmp $@
 
 $(BUILD_DIR)/$(AIRPORT_DIR)/QCAFirmwareData.o: $(AIRPORT_FIRMWARE_C)

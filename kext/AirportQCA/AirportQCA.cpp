@@ -5,6 +5,7 @@
 
 #include "AirportQCA.hpp"
 #include "QCAPCIProvider.hpp"
+#include "include/qca_chip_profile.h"
 #include <IOKit/network/IOOutputQueue.h>
 #include <IOKit/pwr_mgt/IOPM.h>
 #include <IOKit/pwr_mgt/IOPMpowerState.h>
@@ -143,8 +144,8 @@ IOService* AirportQCA::probe(IOService *provider, SInt32 *score)
     UInt16 vendorId = pciProvider->pciNub->configRead16(kIOPCIConfigVendorID);
     UInt16 deviceId = pciProvider->pciNub->configRead16(kIOPCIConfigDeviceID);
 
-    if (vendorId == QCA9377_PCI_VENDOR_ID && deviceId == QCA9377_1_0_DEVICE_ID) {
-        qca_info("probe: matched Qualcomm Atheros QCA9377 (%04x:%04x)", vendorId, deviceId);
+    if (vendorId == QCA9377_PCI_VENDOR_ID && qcaFindChipProfile(deviceId) != NULL) {
+        qca_info("probe: matched Qualcomm Atheros QCA9377/QCA6174 (%04x:%04x)", vendorId, deviceId);
         pciProvider->setProperty("QCAStartStage", "controller-matched");
         *score += 2000;
         return this;

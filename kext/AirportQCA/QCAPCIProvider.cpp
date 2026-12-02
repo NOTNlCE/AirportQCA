@@ -7,6 +7,7 @@
 #include "Apple80211/IO80211WorkQueue.h"
 #include "include/qca_compat.h"
 #include "include/qca_hw.h"
+#include "include/qca_chip_profile.h"
 
 #define super IOService
 OSDefineMetaClassAndStructors(QCAPCIProvider, IOService)
@@ -46,8 +47,8 @@ IOService* QCAPCIProvider::probe(IOService *provider, SInt32 *score)
     UInt16 vendorId = pci->configRead16(kIOPCIConfigVendorID);
     UInt16 deviceId = pci->configRead16(kIOPCIConfigDeviceID);
 
-    if (vendorId == QCA9377_PCI_VENDOR_ID && deviceId == QCA9377_1_0_DEVICE_ID) {
-        qca_info("QCAPCIProvider: matched Qualcomm Atheros QCA9377 (%04x:%04x)",
+    if (vendorId == QCA9377_PCI_VENDOR_ID && qcaFindChipProfile(deviceId) != NULL) {
+        qca_info("QCAPCIProvider: matched Qualcomm Atheros QCA9377/QCA6174 (%04x:%04x)",
                  vendorId, deviceId);
         pciNub = pci;
         return this;
